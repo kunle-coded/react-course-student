@@ -1,5 +1,5 @@
 import PizzaItem from "./PizzaItem";
-import "./App.css";
+import "../App.css";
 
 export default function Menu({ pizzas }) {
   return (
