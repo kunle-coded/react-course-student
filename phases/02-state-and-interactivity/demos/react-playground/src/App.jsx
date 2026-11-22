@@ -1,23 +1,30 @@
 import { useState } from "react";
 
 function App() {
-  const [counter, setCounter] = useState(0);
+  const [item, setItem] = useState({ name: "Socks", packed: false });
   // const [isClicked, setIsClicked] = useState(false);
 
-  function handleIncrease() {
-    setCounter((prevState) => prevState + 1);
-  }
+  // function handleIncrease() {
+  //   setCounter((prevState) => prevState + 1);
+  // }
 
-  function reset() {
-    setCounter(0);
+  // function reset() {
+  //   setCounter(0);
+  // }
+
+  function togglePacked() {
+    setItem((currentItem) => ({
+      ...currentItem,
+      packed: !currentItem.packed,
+    }));
   }
 
   return (
     <main>
-      <h1>{`Counter: ${counter}`}</h1>
-      <button onClick={handleIncrease}>Increase</button>
+      <h1>{`${item.name}: ${item.packed}`}</h1>
+      <button onClick={togglePacked}>Toggle packed</button>
 
-      <button onClick={reset}>Reset</button>
+      {/* <button onClick={reset}>Reset</button> */}
     </main>
   );
 }
