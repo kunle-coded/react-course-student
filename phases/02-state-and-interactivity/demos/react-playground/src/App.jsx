@@ -1,30 +1,26 @@
 import { useState } from "react";
 
+function TripButton({ tripName, onChoose }) {
+  return <button onClick={() => onChoose(tripName)}>{tripName}</button>;
+}
+
 function App() {
-  const [item, setItem] = useState({ name: "Socks", packed: false });
-  // const [isClicked, setIsClicked] = useState(false);
+  const [destination, setDestination] = useState("");
 
-  // function handleIncrease() {
-  //   setCounter((prevState) => prevState + 1);
-  // }
-
-  // function reset() {
-  //   setCounter(0);
-  // }
-
-  function togglePacked() {
-    setItem((currentItem) => ({
-      ...currentItem,
-      packed: !currentItem.packed,
-    }));
+  function handleChoose(name) {
+    setDestination(name);
+    console.log(`Selected: ${name}`);
   }
 
   return (
     <main>
-      <h1>{`${item.name}: ${item.packed}`}</h1>
-      <button onClick={togglePacked}>Toggle packed</button>
+      <h1>Choose Your Travel Destination</h1>
+      <h3>{`You have selected: ${destination}`}</h3>
+      <br />
+      <hr />
 
-      {/* <button onClick={reset}>Reset</button> */}
+      <TripButton tripName="Tokyo" onChoose={handleChoose} />
+      <TripButton tripName="Libson" onChoose={handleChoose} />
     </main>
   );
 }
