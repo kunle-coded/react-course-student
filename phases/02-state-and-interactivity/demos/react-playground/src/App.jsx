@@ -11,6 +11,20 @@ function Item({ name, packed }) {
   );
 }
 
+function ItemList({ items }) {
+  if (items.length === 0) {
+    return <p>No travel items yet.</p>;
+  }
+
+  return (
+    <ul>
+      {items.map((item, indx) => (
+        <Item key={indx} name={item.name} packed={item.packed} />
+      ))}
+    </ul>
+  );
+}
+
 function PackingStatus({ packed }) {
   if (packed) {
     return <strong>Ready to go</strong>;
@@ -27,6 +41,12 @@ function App() {
   const [destination, setDestination] = useState("");
   const [item, setItem] = useState({ name: "Socks", packed: false });
 
+  const items = [
+    { id: 0, name: "Socks", packed: false },
+    { id: 1, name: "Towel", packed: true },
+    { id: 2, name: "Toiletries", packed: true },
+  ];
+
   function handleChoose(name) {
     setDestination(name);
     console.log(`Selected: ${name}`);
@@ -41,14 +61,16 @@ function App() {
 
   return (
     <main>
-      <h1>Choose Your Travel Destination</h1>
-      <h3>{`You have selected: ${destination}`}</h3>
+      <h1>Your Travel Essentials</h1>
+      {/* <h3>{`You have selected: ${destination}`}</h3>
       <br />
       <h4>
         {item.name}: <PackingStatus packed={item.packed} />
       </h4>
-      <button onClick={handleToggle}>Toggle pack</button>
+      <button onClick={handleToggle}>Toggle pack</button> */}
       <hr />
+
+      <ItemList items={items} />
 
       <TripButton tripName="Tokyo" onChoose={handleChoose} />
       <TripButton tripName="Libson" onChoose={handleChoose} />
