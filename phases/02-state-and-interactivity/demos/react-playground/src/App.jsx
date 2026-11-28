@@ -1,30 +1,5 @@
 import { useState } from "react";
 
-function Item({ name, packed }) {
-  return (
-    <li>
-      <span>
-        {packed ? "✅" : ""} {name}
-      </span>
-      {packed && <small> Packed</small>}
-    </li>
-  );
-}
-
-function ItemList({ items }) {
-  if (items.length === 0) {
-    return <p>No travel items yet.</p>;
-  }
-
-  return (
-    <ul>
-      {items.map((item, indx) => (
-        <Item key={indx} name={item.name} packed={item.packed} />
-      ))}
-    </ul>
-  );
-}
-
 function PackingStatus({ packed }) {
   if (packed) {
     return <strong>Ready to go</strong>;
@@ -37,43 +12,89 @@ function TripButton({ tripName, onChoose }) {
   return <button onClick={() => onChoose(tripName)}>{tripName}</button>;
 }
 
-function App() {
-  const [destination, setDestination] = useState("");
-  const [item, setItem] = useState({ name: "Socks", packed: false });
-
-  const items = [
-    { id: 0, name: "Socks", packed: false },
-    { id: 1, name: "Towel", packed: true },
-    { id: 2, name: "Toiletries", packed: true },
-  ];
-
-  function handleChoose(name) {
-    setDestination(name);
-    console.log(`Selected: ${name}`);
+function ItemList({ items, onToggleItem, onDeleteItem }) {
+  if (items.length === 0) {
+    return <p>No travel items yet.</p>;
   }
 
-  function handleToggle() {
-    setItem((currentitem) => ({
-      ...currentitem,
-      packed: !currentitem.packed,
-    }));
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item.id}>
+          <input
+            type="checkbox"
+            checked={item.packed}
+            onChange={() => onToggleItem(item.id)}
+          />
+          {item.description}
+          <button onClick={() => onDeleteItem(item.id)}>Delete</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function AddItem({ onAddItem }) {
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const description = form.elements.description.value.trim();
+
+    if (!description) return;
+
+    onAddItem({
+      id: crypto.randomUUID(),
+      description,
+      packed: false,
+    });
+
+    form.reset();
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input name="description" type="text" aria-label="Item description" />
+      <button type="submit">Add item</button>
+    </form>
+  );
+}
+
+function App() {
+  const [items, setItems] = useState([]);
+
+  function addItem(item) {
+    // Do something;
+
+    setItems((prevState) => [...prevState, item]);
+  }
+
+  function toggleItem(id) {
+    setItems((currentItems) =>
+      currentItems.map((item) =>
+        item.id === id ? { ...item, packed: !item.packed } : item,
+      ),
+    );
+  }
+
+  function deleteItem(id) {
+    setItems((currentItems) => currentItems.filter((item) => item.id !== id));
   }
 
   return (
     <main>
       <h1>Your Travel Essentials</h1>
-      {/* <h3>{`You have selected: ${destination}`}</h3>
-      <br />
-      <h4>
-        {item.name}: <PackingStatus packed={item.packed} />
-      </h4>
-      <button onClick={handleToggle}>Toggle pack</button> */}
       <hr />
 
-      <ItemList items={items} />
+      <AddItem onAddItem={addItem} />
 
-      <TripButton tripName="Tokyo" onChoose={handleChoose} />
-      <TripButton tripName="Libson" onChoose={handleChoose} />
+      <br />
+
+      <ItemList
+        items={items}
+        onToggleItem={toggleItem}
+        onDeleteItem={deleteItem}
+      />
     </main>
   );
 }
