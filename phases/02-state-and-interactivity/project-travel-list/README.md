@@ -11,8 +11,7 @@ Bring events, state, conditional rendering, list rendering, and lifted state tog
 From the course root:
 
 ```bash
-npm create vite@latest phases/02-state-and-interactivity/project-travel-list/app -- --template react
-cd phases/02-state-and-interactivity/project-travel-list/app
+cd phases/02-state-and-interactivity/project-travel-list/starter/app
 npm install
 npm run dev
 ```

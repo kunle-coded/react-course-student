@@ -1,16 +1,16 @@
 import { useState } from "react";
 
-function PackingStatus({ packed }) {
-  if (packed) {
-    return <strong>Ready to go</strong>;
-  }
+// function PackingStatus({ packed }) {
+//   if (packed) {
+//     return <strong>Ready to go</strong>;
+//   }
 
-  return <span>Still packing</span>;
-}
+//   return <span>Still packing</span>;
+// }
 
-function TripButton({ tripName, onChoose }) {
-  return <button onClick={() => onChoose(tripName)}>{tripName}</button>;
-}
+// function TripButton({ tripName, onChoose }) {
+//   return <button onClick={() => onChoose(tripName)}>{tripName}</button>;
+// }
 
 function ItemList({ items, onToggleItem, onDeleteItem }) {
   if (items.length === 0) {
